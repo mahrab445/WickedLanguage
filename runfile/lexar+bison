@@ -1,0 +1,5 @@
+flex lexer.l
+bison -d parser.y
+gcc main.c parser.tab.c lex.yy.c symbol_table.c -o wicked.exe
+
+./run.bat examples\test.wkd

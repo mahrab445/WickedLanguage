@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@wicked Programming Language IDE</title>
+
+    <!-- Favicon 404 Fix -->
+    <link rel="icon" href="data:,">
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="background" aria-hidden="true"></div>
+
+    <div class="wrapper">
+
+        <!-- ================= HEADER ================= -->
+        <header class="topbar">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">🔥</div>
+                <div>
+                    <h2>@wicked IDE</h2>
+                    <p>Bangla Programming Language</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="status">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Ready</span>
+                </div>
+
+                <input type="text" id="filename" value="test.wkd" class="filename" aria-label="Filename">
+
+                <!-- Sample Button (PDF Download or View) -->
+                <a href="{{ url_for('static', filename='samples/wicked_sample.pdf') }}" target="_blank" id="sampleBtn" class="sample-btn" title="Sample Code PDF দেখুন">
+                    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Sample
+                </a>
+
+                <!-- Run Button -->
+                <button id="runBtn" onclick="runCode()">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i> Run
+                </button>
+
+                <!-- Stop Button -->
+                <button id="stopBtn" onclick="stopCode()" style="background-color: #e74c3c; color: white; margin-left: 5px;">
+                    <i class="fa-solid fa-stop" aria-hidden="true"></i> Stop
+                </button>
+            </div>
+        </header>
+
+        <!-- ================= MAIN ================= -->
+        <main class="main-grid">
+
+            <!-- ================= EDITOR ================= -->
+            <section class="panel">
+                <div class="panel-header">
+                    <div class="panel-left">
+                        <i class="fa-solid fa-file-code" aria-hidden="true"></i>
+                        <span id="currentFile">test.wkd</span>
+                    </div>
+                    <div class="panel-right">
+                        <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    </div>
+                </div>
+
+                <div class="editor-wrapper">
+                    <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+                    <textarea id="code" spellcheck="false" placeholder="এখানে তোমার @wicked Code লিখ....."></textarea>
+                </div>
+            </section>
+
+            <!-- ================= TERMINAL ================= -->
+            <section class="panel">
+                <div class="panel-header terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="red"></span>
+                        <span class="yellow"></span>
+                        <span class="green"></span>
+                    </div>
+                    <span class="terminal-title">TERMINAL</span>
+                </div>
+
+                <div class="terminal-output" id="output">╔══════════════════════════════════════╗
+║  @wicked Interactive Terminal      ║
+╚══════════════════════════════════════╝
+
+System Ready...</div>
+
+                <div class="terminal-input-area">
+                    <span class="prompt">></span>
+                    <input type="text" id="term-input" class="terminal-input" placeholder="Type Input..." onkeypress="handleKeyPress(event)">
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="footer">
+            <div>
+                <i class="fa-solid fa-microchip" aria-hidden="true"></i> @wicked Compiler
+            </div>
+            <div>
+                Flex  •  Bison  •  Flask  •  Wicked LTD.
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- নিশ্চিত স্টপ ইভেন্ট হ্যান্ডলার -->
+    <script>
+        // যদি script.js এ socket ডিক্লেয়ার করা না থাকে, তবে এখানে সেফটির জন্য ডিক্লেয়ার করা হলো
+        if (typeof socket === 'undefined') {
+            var socket = io();
+        }
+
+        function stopCode() {
+            console.log("Stop button clicked!");
+            if (typeof socket !== 'undefined') {
+                socket.emit("stop_code");
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,635 @@
+/*==================================================
+                GOOGLE FONT
+==================================================*/
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/*==================================================
+                RESET & BASE
+==================================================*/
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+    background: #0b1120;
+}
+
+/*==================================================
+            ANIMATED BACKGROUND
+==================================================*/
+.background {
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 170, 255, 0.20), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(162, 0, 255, 0.22), transparent 35%),
+        radial-gradient(circle at 75% 80%, rgba(0, 255, 200, 0.12), transparent 35%),
+        linear-gradient(135deg, #090c17, #0d1324, #12152d, #161933);
+    background-size: 200% 200%;
+    animation: bgMove 18s ease infinite;
+    z-index: -2;
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(80px);
+    z-index: -1;
+}
+
+@keyframes bgMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/*==================================================
+                MAIN WRAPPER
+==================================================*/
+.wrapper {
+    width: 96%;
+    max-width: 1600px;
+    height: 96vh;
+    margin: 2vh auto auto auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: fadeUp 0.7s ease;
+}
+
+/*==================================================
+                    TOP BAR
+==================================================*/
+.topbar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 25px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.40);
+    overflow: hidden;
+}
+
+/*==================================================
+                    LOGO
+==================================================*/
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    background: linear-gradient(135deg, #4b6cff, #8f4dff);
+    box-shadow: 0 0 25px rgba(116, 96, 255, 0.45);
+    animation: floating 3s ease-in-out infinite;
+}
+
+.logo h2 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.logo p {
+    font-size: 13px;
+    opacity: 0.70;
+}
+
+/*==================================================
+                HEADER RIGHT & STATUS
+==================================================*/
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #28ff84;
+    box-shadow: 0 0 10px #28ff84, 0 0 18px #28ff84;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Status States */
+.running .status-dot {
+    background: #ffd43b;
+    box-shadow: 0 0 12px #ffd43b, 0 0 22px #ffd43b;
+}
+
+.error .status-dot {
+    background: #ff4b4b;
+    box-shadow: 0 0 12px #ff4b4b, 0 0 22px #ff4b4b;
+}
+
+.ready .status-dot {
+    background: #28ff84;
+    box-shadow: 0 0 12px #28ff84, 0 0 22px #28ff84;
+}
+
+/*==================================================
+                FILE NAME & INPUTS
+==================================================*/
+.filename {
+    width: 220px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: #11192d;
+    color: #fff;
+    font-size: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    outline: none;
+}
+
+.filename:focus {
+    border-color: #6b7cff;
+    box-shadow: 0 0 20px rgba(93, 117, 255, 0.30);
+}
+
+/*==================================================
+                    BUTTON
+==================================================*/
+button {
+    position: relative;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #4d7dff, #8d43ff);
+    box-shadow: 0 0 18px rgba(98, 118, 255, 0.30);
+    overflow: hidden;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(98, 118, 255, 0.50);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+#runBtn::before {
+    content: "";
+    position: absolute;
+    left: -120%;
+    top: 0;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transition: 0.7s;
+}
+
+#runBtn:hover::before {
+    left: 140%;
+}
+
+/*==================================================
+                    MAIN GRID
+==================================================*/
+.main-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    min-height: 0; /* Prevents grid items from overflowing */
+}
+
+/*==================================================
+                    PANEL
+==================================================*/
+.panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(90, 120, 255, 0.12);
+}
+
+/*==================================================
+                PANEL HEADER
+==================================================*/
+.panel-header {
+    height: 55px;
+    padding: 0 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d7dcff;
+    font-weight: 600;
+}
+
+.panel-left i {
+    color: #61a8ff;
+}
+
+.panel-right {
+    color: #8f9cff;
+    font-size: 18px;
+}
+
+/*==================================================
+                    EDITOR
+==================================================*/
+.editor-wrapper {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    background: #0f1729;
+}
+
+.line-numbers {
+    width: 60px;
+    padding: 20px 12px;
+    text-align: right;
+    user-select: none;
+    background: #11192d;
+    color: #6d7895;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    line-height: 28px;
+    overflow: hidden;
+}
+
+#code {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    background: #0f1729;
+    color: #eef2ff;
+    padding: 20px;
+    font-size: 15px;
+    line-height: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    caret-color: #62a7ff;
+}
+
+#code:focus {
+    box-shadow: inset 0 0 0 1px rgba(97, 169, 255, 0.18);
+}
+
+/*==================================================
+                    TERMINAL
+==================================================*/
+.terminal-header {
+    justify-content: flex-start;
+    gap: 18px;
+}
+
+.terminal-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.terminal-buttons span {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+}
+
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.terminal-title {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #b7c4ff;
+    font-weight: 600;
+}
+
+.terminal-output {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #05070d;
+    color: #44ff88;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    line-height: 28px;
+    white-space: pre-wrap;
+}
+
+.terminal-output:hover {
+    box-shadow: inset 0 0 18px rgba(0, 255, 120, 0.08);
+}
+
+.terminal-input-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background: #0a0d16;
+}
+
+.prompt {
+    color: #39ff8d;
+    font-weight: 700;
+    font-size: 18px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    caret-color: #3cff9b;
+}
+
+.terminal-input:focus {
+    color: #6dffb2;
+}
+
+.terminal-banner {
+    margin: 15px;
+    padding: 14px 18px;
+    border: 1px solid #22ff88;
+    border-radius: 10px;
+    color: #22ff88;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(34, 255, 136, 0.08);
+}
+
+/*==================================================
+                    FOOTER
+==================================================*/
+.footer {
+    height: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    color: #c8d2ff;
+    font-size: 14px;
+}
+
+.footer i {
+    color: #6aa5ff;
+    margin-right: 8px;
+}
+
+/*==================================================
+                GLOBAL TRANSITIONS & EFFECTS
+==================================================*/
+button,
+input,
+textarea,
+.panel,
+.topbar,
+.footer {
+    transition: all 0.3s ease;
+}
+
+::selection {
+    background: #5f7cff;
+    color: #fff;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #7481a6;
+}
+
+/* Glass Shine Effect */
+.topbar::after,
+.panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.06),
+        transparent 35%,
+        transparent 65%,
+        rgba(255, 255, 255, 0.03)
+    );
+}
+
+/*==================================================
+                    SCROLLBAR
+==================================================*/
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4d66d9;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6f88ff;
+}
+
+/*==================================================
+                    KEYFRAMES
+==================================================*/
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/*==================================================
+                    RESPONSIVE
+==================================================*/
+@media (max-width: 1200px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    body {
+        overflow: auto;
+    }
+    .wrapper {
+        height: auto;
+        overflow: visible;
+    }
+}
+
+@media (max-width: 850px) {
+    .topbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+    .header-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+    .filename {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .logo h2 {
+        font-size: 20px;
+    }
+    .logo p {
+        display: none;
+    }
+    .panel-header {
+        padding: 0 12px;
+    }
+    .footer {
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        height: 70px;
+        text-align: center;
+    }
+}
+
+/*==================================================
+            STOP BUTTON STYLING
+==================================================*/
+#stopBtn {
+    background: linear-gradient(135deg, #ff4b4b, #d91414);
+    box-shadow: 0 0 18px rgba(255, 75, 75, 0.30);
+    margin-left: 5px;
+}
+
+#stopBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(255, 75, 75, 0.50);
+}
+
+#stopBtn:active {
+    transform: scale(0.96);
+}
+
+#stopBtn::before {
+    content: "";
+    position: absolute;
+    left: -120%;
+    top: 0;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transition: 0.7s;
+}
+
+#stopBtn:hover::before {
+    left: 140%;
+}
+/* ================================================= */
+/*             SAMPLE BUTTON STYLING                 */
+/* ================================================= */
+
+.sample-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #2ecc71; /* সুন্দর সবুজ কালার, রান বাটনের মতো আকর্ষণীয় রাখতে পারেন */
+    color: #ffffff;
+    padding: 8px 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.sample-btn:hover {
+    background-color: #27ae60;
+    color: #ffffff;
+}
+
+.sample-btn:active {
+    transform: scale(0.98);
+}
